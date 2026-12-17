@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة امتحان — مولّد امتحانات من المحاضرة</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#14181f; --muted:#65707e;
+  --line:#e3e7ec; --brand:#1f6feb; --brand-ink:#fff; --warn:#b42318;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+  line-height:1.6; font-size:16px;
+}
+.app-head{padding:26px 18px 10px;max-width:820px;margin:0 auto}
+.app-head h1{margin:0;font-size:26px;letter-spacing:-.2px}
+.app-head .sub{margin:6px 0 0;color:var(--muted);font-size:15px}
+main{max-width:820px;margin:0 auto;padding:8px 14px 40px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card h2 .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;background:#eef3ff;color:var(--brand);
+  font-size:13px;font-weight:700
+}
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+textarea,input[type=text],input[type=number]{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font:inherit;font-size:15px;background:#fbfcfd;color:var(--ink)
+}
+textarea{resize:vertical;min-height:90px}
+textarea:focus,input:focus{outline:2px solid #cfe0ff;border-color:var(--brand);background:#fff}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.file-btn{
+  display:inline-block;border:1px dashed #b9c6d6;border-radius:10px;
+  padding:8px 14px;font-size:14px;cursor:pointer;background:#fbfcfd
+}
+.file-btn:hover{border-color:var(--brand);color:var(--brand)}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+.style-box{margin:12px 0 4px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfd}
+.style-box summary{cursor:pointer;font-size:14px;font-weight:600}
+.style-box[open] summary{margin-bottom:8px}
+.style-report{font-size:13px;color:#334;margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.style-report b{color:var(--brand)}
+.sections{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.sec-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fbfcfd}
+.sec-row .check{display:flex;align-items:center;gap:9px;font-size:15px;cursor:pointer}
+.sec-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand)}
+.sec-row .count{width:74px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:16px}
+.grid .field{margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;padding:10px 16px}
+button.primary{width:100%;background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:700;font-size:16px;padding:13px}
+button.primary:active{transform:translateY(1px)}
+button.ghost{font-size:14px;padding:8px 12px}
+button.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.status{font-size:14px;color:var(--muted);margin-top:10px;min-height:20px}
+.status.err{color:var(--warn)}
+.app-foot{max-width:820px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:13px}
+.paper-card{padding:0;overflow:hidden}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.paper{padding:26px 22px 34px;background:#fff}
+.paper .p-head{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.paper .p-school{font-size:13px;color:var(--muted);letter-spacing:.5px}
+.paper .p-course{font-size:21px;font-weight:800;margin:6px 0 2px}
+.paper .p-meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13px;color:#333;margin-top:8px}
+.paper .p-meta span{white-space:nowrap}
+.paper .p-note{font-size:12px;color:var(--muted);margin-top:8px}
+.paper .sec{margin-top:22px}
+.paper .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.paper .sec-t{font-size:16px;font-weight:800}
+.paper .sec-m{font-size:12px;color:var(--muted);white-space:nowrap}
+.paper .sec-instr{font-size:13px;color:#3a4350;margin:-4px 0 10px}
+.paper ol{margin:0;padding-inline-start:22px}
+.paper li{margin-bottom:12px;font-size:15px}
+.paper li .q{display:block}
+.paper .blank{display:inline-block;min-width:110px;border-bottom:1px solid #444;height:1em;vertical-align:baseline}
+.paper .tf-line{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.paper .tf-boxes{white-space:nowrap;font-size:13px;color:#444;flex:0 0 auto}
+.paper .opts{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.paper .opts li{margin:0;font-size:14.5px;display:flex;gap:8px}
+.paper .opts .k{font-weight:700;color:#333;flex:0 0 auto}
+.paper pre{margin:6px 0 8px;padding:10px 12px;background:#f5f7fa;border:1px solid var(--line);
+  border-radius:8px;direction:ltr;text-align:left;font-size:13px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.5}
+.paper .ask{font-size:14.5px}
+.paper .key{margin-top:26px;border-top:2px dashed #c9ced6;padding-top:14px}
+.paper .key h3{margin:0 0 10px;font-size:16px}
+.paper .key .krow{font-size:14px;margin-bottom:6px}
+.paper .key .krow b{display:inline-block;min-width:34px}
+.paper .key .krow pre{margin:4px 0 0}
+.paper .empty{color:var(--muted);font-size:14px;margin:8px 0}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .paper{padding:18px 14px 26px}
+  .paper .p-course{font-size:18px}
+  .sec-row{flex-wrap:wrap}
+  .toolbar button{flex:1 1 auto}
+  body{font-size:15.5px}
+}
+@media print{
+  body{background:#fff}
+  .app-head,.app-foot,.card:not(.paper-card),.toolbar{display:none!important}
+  main{padding:0;max-width:none}
+  .card{border:0;border-radius:0}
+  .paper{padding:0}
+  .paper-card{border:0}
+  .paper li{break-inside:avoid}
+  .paper .sec{break-inside:auto}
+  .paper .key{break-before:page}
+  @page{margin:16mm 14mm}
+}
+.hide-key .key{display:none}
+
+</style>
+</head>
+<body>
+
+<header class="app-head">
+  <h1>ورقة امتحان</h1>
+  <p class="sub">الصق نص المحاضرة، اختار شكل الورقة، واطلع ورقة أسئلة جاهزة للطباعة.</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2><span class="num">1</span> المحاضرة</h2>
+
+  <label class="field">
+    <span>نص المحاضرة (أو نوتس، سلايدات، فصل من الكتاب)</span>
+    <textarea id="lecture" rows="9" placeholder="الصق هنا نص المحاضرة..."></textarea>
+  </label>
+
+  <div class="row">
+    <label class="file-btn">
+      ارفع ملف .txt أو .pdf
+      <input type="file" id="file" accept=".txt,.md,.pdf" hidden>
+    </label>
+    <span id="file-status" class="hint"></span>
+  </div>
+
+  <details class="style-box">
+    <summary>نمط الدكتور (اختياري): الصق امتحان قديم أو شيت</summary>
+    <p class="hint">الورقة بتتعلّم من الشيت: أنواع الأسئلة، عددها، وصيغة السؤال نفسه، وبتستخدمهم في الورقة الجديدة.</p>
+    <textarea id="styleSample" rows="5" placeholder="الصق هنا امتحان قديم أو شيت من شيتات الدكتور..."></textarea>
+    <div id="style-report" class="style-report"></div>
+  </details>
+</section>
+
+<section class="card">
+  <h2><span class="num">2</span> شكل الورقة</h2>
+
+  <div class="sections">
+    <div class="sec-row" data-sec="tf">
+      <label class="check"><input type="checkbox" id="sec-tf" checked> صح / خطأ</label>
+      <input type="number" id="n-tf" min="0" max="30" value="5" class="count">
+    </div>
+    <div class="sec-row" data-sec="fill">
+      <label class="check"><input type="checkbox" id="sec-fill" checked> أكمل الفراغ</label>
+      <input type="number" id="n-fill" min="0" max="30" value="5" class="count">
+    </div>
+    <div class="sec-row" data-sec="mcq">
+      <label class="check"><input type="checkbox" id="sec-mcq" checked> اختيار من متعدد</label>
+      <input type="number" id="n-mcq" min="0" max="30" value="5" class="count">
+    </div>
+    <div class="sec-row" data-sec="code">
+      <label class="check"><input type="checkbox" id="sec-code" checked> تتبع كود</label>
+      <input type="number" id="n-code" min="0" max="20" value="3" class="count">
+    </div>
+  </div>
+
+  <details class="style-box">
+    <summary>كود C++ للتتبع (اختياري)</summary>
+    <p class="hint">لو سبت المكان فاضي، البرنامج بيدوّر على كود جوه نص المحاضرة ويستخدمه.</p>
+    <textarea id="codeBox" rows="5" dir="ltr" placeholder="int main() {&#10;  int a = 3;&#10;  cout << a * 2;&#10;}"></textarea>
+  </details>
+
+  <div class="grid">
+    <label class="field"><span>المادة</span><input type="text" id="meta-course" placeholder="مثال: Programming I"></label>
+    <label class="field"><span>الدكتور</span><input type="text" id="meta-doctor" placeholder="مثال: د. أحمد"></label>
+    <label class="field"><span>الوقت</span><input type="text" id="meta-time" placeholder="60 دقيقة"></label>
+    <label class="field"><span>الدرجة</span><input type="text" id="meta-total" placeholder="20"></label>
+  </div>
+
+  <button id="generate" class="primary">ولّد الورقة</button>
+  <div id="status" class="status" role="status"></div>
+</section>
+
+<section id="paper-wrap" class="card paper-card" hidden>
+  <div class="toolbar">
+    <button id="print" class="ghost">طباعة / PDF</button>
+    <button id="toggle-key" class="ghost">إظهار نموذج الإجابة</button>
+    <button id="download" class="ghost">تنزيل الورقة</button>
+  </div>
+  <article id="paper" class="paper"></article>
+</section>
+
+</main>
+
+<footer class="app-foot">
+  <p>كل حاجة بتشتغل في المتصفح. مفيش حسابات ولا سيرفرات ولا رفع لأي مكان.</p>
+</footer>
+
+<script>
+/* extract.js — قراءة نص المحاضرة وتقسيمه وتحديد المصطلحات والتعريفات.
+   بيشتغل كـ window.EG في المتصفح وكـ module في Node للاختبار. */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+
+  var AR_STOP = ("من في على إلى الي عن أن ان إن ما لا مع هذا هذه ذلك تلك كان كانت يكون تكون كما قد بين أو او ثم لكن حيث كل بعض عند بعد قبل أي اي أيضا ايضا وهو وهي وغير به بها له لها علي الى هم هو هي هم هن انت انا نحن التي الذي الذين اللذين هناك هنالك غير سوى داخل خارج نفس أثناء خلال حسب دون ضد نحو لدى منذ حتى إذا اذا لأن لان كي لكي بل ولا وما ومن وفي وعلى وإلى اما أما إما قد ذات ذو فقط جدا كذلك عليها عليه عليهما عليها اليها اليه بهما فيه فيها منه منها ذلك تلك هؤلاء أولئك لدي عندم").split(/\s+/);
+  var EN_STOP = ("the a an of to in and or is are was were be been being by for with that this these those as at on it its from which can could will would shall should may might must has have had not no but if then else so we you they he she i do does did done also such into than there their them our your his her one two three first second").split(/\s+/);
+
+  var STOP = {};
+  AR_STOP.concat(EN_STOP).forEach(function (w) { STOP[w] = 1; });
+
+  function normalize(raw) {
+    if (!raw) return "";
+    var t = String(raw).replace(/\r\n?/g, "\n");
+    t = t.replace(/\u0640/g, "");            // تطويل
+    t = t.replace(/[\u200e\u200f\u202a-\u202e]/g, "");
+    t = t.replace(/[ \t\u00a0]+/g, " ");
+    t = t.replace(/ *\n */g, "\n");
+    t = t.replace(/\n{3,}/g, "\n\n");
+    return t.trim();
+  }
+
+  var AR_DIGITS = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
+  function toLatinDigits(s) {
+    return String(s).replace(/[٠-٩]/g, function (d) { return AR_DIGITS[d] || d; });
+  }
+
+  function isArabic(s) {
+    var ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+    var en = (s.match(/[A-Za-z]/g) || []).length;
+    return ar >= en;
+  }
+
+  function words(s) {
+    return toLatinDigits(String(s).toLowerCase())
+      .replace(/[^\u0600-\u06FFa-z0-9_\s+#.-]/g, " ")
+      .split(/\s+/)
+      .map(function (w) { return w.replace(/^[.\-_]+|[.\-_]+$/g, ""); })
+      .filter(function (w) { return w.length > 0; });
+  }
+
+  function contentWords(s) {
+    return words(s).filter(function (w) {
+      return w.length >= 3 && !STOP[w] && !/^\d+$/.test(w) && !/^[-.]+$/.test(w);
+    });
+  }
+
+  /* يقسّم النص لفقرات ثم لجمل. بيحافظ على الجملة زي ما هي عشان تفضل سليمة لغويًا. */
+  function sentences(raw) {
+    var t = normalize(raw);
+    var paras = t.split(/\n{2,}/);
+    var out = [];
+    paras.forEach(function (para, pi) {
+      var lines = para.split("\n");
+      lines.forEach(function (line) {
+        var l = line.trim();
+        if (!l) return;
+        // نقطة/علامة استفهام/فاصلة منقوطة/سطر جديد = نهاية جملة
+        var parts = l.split(/(?<=[.!?؟؛])\s+/);
+        parts.forEach(function (p) {
+          var s = p.trim().replace(/\s+/g, " ");
+          if (s.length < 18) return;
+          if (!/[a-zA-Z\u0600-\u06FF]/.test(s)) return;
+          out.push({ text: s, para: pi });
+        });
+      });
+    });
+    return out;
+  }
+
+  function headings(raw) {
+    var t = normalize(raw);
+    return t.split("\n").map(function (l) { return l.trim(); }).filter(function (l) {
+      if (!l || l.length > 70) return false;
+      if (/[.!?؟؛:]$/.test(l)) return false;
+      var w = l.split(/\s+/);
+      return w.length <= 7 && w.length >= 1 && /[a-zA-Z\u0600-\u06FF]/.test(l);
+    });
+  }
+
+  /* المصطلحات: تكرار + طول + حروف كبيرة في الإنجليزي. */
+  function keyTerms(raw, limit) {
+    var txt = normalize(raw);
+    var freq = {};
+    var firstSeen = {};
+    var list = sentences(txt);
+    list.forEach(function (s, i) {
+      contentWords(s.text).forEach(function (w) {
+        freq[w] = (freq[w] || 0) + 1;
+        if (!(w in firstSeen)) firstSeen[w] = i;
+      });
+    });
+    // عبارات إنجليزية بحروف كبيرة (Binary Search, Linked List)
+    var phrases = {};
+    (txt.match(/\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){1,2}\b/g) || []).forEach(function (p) {
+      if (p.split(/\s+/).length <= 3) phrases[p] = (phrases[p] || 0) + 1;
+    });
+    var scored = Object.keys(freq).map(function (w) {
+      var f = freq[w];
+      var lenBonus = Math.min(w.length, 12) / 12;
+      return { term: w, score: f * (1 + lenBonus), freq: f, at: firstSeen[w] };
+    });
+    Object.keys(phrases).forEach(function (p) {
+      scored.push({ term: p, score: phrases[p] * 2.4, freq: phrases[p], at: 0, phrase: true });
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    var seen = {};
+    var picked = [];
+    scored.forEach(function (it) {
+      var k = it.term.toLowerCase();
+      if (seen[k]) return;
+      if (picked.length >= (limit || 40)) return;
+      seen[k] = 1;
+      picked.push(it);
+    });
+    return picked;
+  }
+
+  EG.text = {
+    normalize: normalize,
+    sentences: sentences,
+    headings: headings,
+    words: words,
+    contentWords: contentWords,
+    keyTerms: keyTerms,
+    isArabic: isArabic,
+    toLatinDigits: toLatinDigits,
+    stop: STOP
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ---- التعريفات والأرقام ونمط ورقة الدكتور ---- */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+  var T = EG.text;
+
+  var AR_DEF = /^(.{3,70}?)\s*(?:هي|هو|هما|يعني|عبارة عن|تعني|يُعرف بأنه|تعرف بأنها|تعريف)\s*[:：]?\s*(.{12,})$/;
+  var AR_PASSIVE = /^(?:تُعرف|يعرف|تعرف|يُعرّف)\s+(.{3,60}?)\s+(?:بأنها|بأنه|على أنها|على أنه)\s+(.{12,})$/;
+  var AR_COLON = /^(.{3,60}?)\s*[:：]\s+(.{12,})$/;
+  var EN_DEF = /^(.{3,70}?)\s+(?:is|are|means|refers to|is defined as|is called)\s+(.{12,})$/i;
+
+  function cleanTerm(s) {
+    var t = String(s).replace(/^[\s\-–—*•\d.)(]+/, "").replace(/[\s:،,.\-–—]+$/, "").trim();
+    // "الـ debugging" → "debugging" (مصطلح إنجليزي ببادئة عربية)
+    if (/^ال[\sـ]*[A-Za-z]/.test(t)) t = t.replace(/^ال[\sـ]*/, "");
+    return t;
+  }
+
+  function definitions(raw) {
+    var out = [];
+    T.sentences(raw).forEach(function (s) {
+      var t = s.text;
+      var m = t.match(AR_PASSIVE);
+      if (m) {
+        var term = cleanTerm(m[1]);
+        if (term.split(/\s+/).length <= 5) out.push({ term: term, def: m[2].trim(), sentence: t });
+        return;
+      }
+      m = t.match(AR_DEF);
+      if (m) {
+        var term2 = cleanTerm(m[1]);
+        if (term2 && term2.split(/\s+/).length <= 6 && /[a-zA-Z\u0600-\u06FF]/.test(term2)) {
+          out.push({ term: term2, def: m[2].trim(), sentence: t });
+          return;
+        }
+      }
+      m = t.match(EN_DEF);
+      if (m) {
+        var term3 = cleanTerm(m[1]);
+        var defEn = m[2].trim();
+        // لازم الطرف التاني يبقى تعريف فعلاً (a/an/the/that/which) مش جملة مبنية للمجهول
+        var looksDef = /^(a|an|the|one|any|when|how|something|someone)\b/i.test(defEn) || /\b(that|which|whose)\b/i.test(defEn);
+        if (term3 && term3.split(/\s+/).length <= 5 && looksDef) {
+          out.push({ term: term3, def: defEn, sentence: t });
+        }
+        return;
+      }
+      m = t.match(AR_COLON);
+      if (m) {
+        var term4 = cleanTerm(m[1]);
+        var isHeading = /[\d\u0660-\u0669]/.test(term4) || /\s[-–—]\s/.test(term4) ||
+          /lecture|chapter|section|slide|محاضرة|فصل|الوحدة|الباب/i.test(term4);
+        if (isHeading) return;
+        if (term4 && term4.split(/\s+/).length <= 5 && m[2].split(/\s+/).length >= 3) {
+          out.push({ term: term4, def: m[2].trim(), sentence: t, colon: true });
+        }
+      }
+    });
+    // شيل التكرار على نفس المصطلح
+    var seen = {};
+    return out.filter(function (d) {
+      var k = d.term.toLowerCase();
+      if (seen[k]) return false;
+      seen[k] = 1;
+      return true;
+    });
+  }
+
+  var NUM_RE = /\d+(?:[.,]\d+)?/g;
+  function numberFacts(raw) {
+    var out = [];
+    T.sentences(raw).forEach(function (s) {
+      var m = s.text.match(NUM_RE);
+      if (!m) return;
+      out.push({ sentence: s.text, numbers: m });
+    });
+    return out;
+  }
+
+  var VERBS = ["اذكر", "أكمل", "اكمل", "اختر", "صحح", "علل", "وضح", "اشرح", "قارن", "اكتب", "عرّف", "عرف", "ناقش", "احسب", "تتبع", "رتب", "مثل"];
+  function styleProfile(raw) {
+    var txt = T.normalize(raw || "");
+    if (!txt || txt.length < 20) return null;
+    var lower = txt.toLowerCase();
+    var count = function (re) { return (lower.match(re) || []).length; };
+    var optionLines = (txt.match(/^\s*[a-dأ-دA-D]\s*[).\-]/gm) || []).length;
+    var trueFalseMarks = count(/صح\s*\/\s*خطأ|true\s*\/\s*false|√|×/g);
+    var fillMarks = count(/أكمل|اكمل|الفراغ|fill in the blank/g);
+    var mcqMarks = count(/اختر|اختيار من متعدد|choose|multiple choice/g);
+    var codeMarks = count(/تتبع|trace|ناتج الكود|output of/g);
+    var verbs = [];
+    VERBS.forEach(function (v) {
+      var n = count(new RegExp(v, "g"));
+      if (n) verbs.push({ verb: v, n: n });
+    });
+    verbs.sort(function (a, b) { return b.n - a.n; });
+    var items = (txt.match(/^\s*\d+\s*[).\-]/gm) || []).length;
+    return {
+      chars: txt.length,
+      ar: T.isArabic(txt),
+      marks: { tf: trueFalseMarks, fill: fillMarks, mcq: mcqMarks, code: codeMarks },
+      optionLines: optionLines,
+      numberedItems: items,
+      verbs: verbs.slice(0, 6),
+      counts: {
+        tf: trueFalseMarks ? Math.max(3, Math.min(10, Math.round(trueFalseMarks * 2.5))) : 0,
+        fill: fillMarks ? Math.max(3, Math.min(10, Math.round(fillMarks * 2.5))) : 0,
+        mcq: mcqMarks ? Math.max(3, Math.min(10, Math.round(mcqMarks * 2.5))) : (optionLines >= 3 ? Math.min(10, Math.round(optionLines / 3)) : 0),
+        code: codeMarks ? Math.max(1, Math.min(4, codeMarks)) : 0
+      }
+    };
+  }
+
+  EG.text.definitions = definitions;
+  EG.text.numberFacts = numberFacts;
+  EG.text.styleProfile = styleProfile;
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* questions.js — توليد الأسئلة من نص المحاضرة بقواعد واضحة، من غير اختراع حقائق. */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+  var T = EG.text;
+
+  function rng(seed) {
+    var s = seed >>> 0 || 12345;
+    return function () {
+      s |= 0; s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rnd) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function esc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function wc(s) { return String(s).trim().split(/\s+/).length; }
+  function looksLikeCode(s) {
+    var t = String(s);
+    return /[;{}]\s*$/.test(t) || /<<|>>|#include|\bcout\b|\bcin\b|\bint\s+\w+\s*[=;(]/.test(t) || /\w+\s*\(\s*\)\s*;/.test(t);
+  }
+
+  function usable(s) {
+    if (looksLikeCode(s)) return false;
+    if (/(lecture|chapter|section|slide)\s*\d/i.test(String(s))) return false;
+    if (/المحاضرة|الفصل|الباب|الوحدة\s/.test(String(s))) return false;
+    var t = String(s).trim();
+    if (t.length < 45 || t.length > 280) return false;
+    if (wc(t) < 6) return false;
+    if (/^[^a-zA-Z\u0600-\u06FF]+$/.test(t)) return false;
+    if (/(http|www\.|@)/i.test(t)) return false;
+    return true;
+  }
+  function endsWithPunct(s) { return /[.!?؟؛:]$/.test(String(s).trim()); }
+  function tidy(s) { return String(s).replace(/\s+/g, " ").trim(); }
+  function srcKey(s) { return tidy(s).toLowerCase().slice(0, 70); }
+
+  /* --- صح / خطأ --- */
+  function makeTF(ctx) {
+    var rnd = ctx.rnd;
+    var defs = ctx.defs;
+    var sents = ctx.sents.filter(function (s) { return usable(s.text); });
+    var nums = ctx.nums.filter(function (n) { return usable(n.sentence); });
+    var truths = [], falses = [];
+
+    // جمل التعريف كاملة = عبارة صحيحة زي ما هي في المحاضرة
+    defs.forEach(function (d) {
+      if (usable(d.sentence)) truths.push({ text: d.sentence, answer: true, why: d.term });
+    });
+    // أرقام: تغيير الرقم = عبارة خاطئة
+    nums.forEach(function (n) {
+      var s = n.sentence;
+      var num = n.numbers[0];
+      var v = parseFloat(num.replace(",", ""));
+      var nv = isNaN(v) ? null : (v >= 2 ? v * 2 : v + 1);
+      if (nv === null || String(nv) === num) return;
+      falses.push({ text: s.replace(num, String(nv)), answer: false, why: num, fix: s });
+    });
+    // تبديل المصطلح بمصطلح تاني = عبارة خاطئة
+    defs.forEach(function (d) {
+      if (!usable(d.sentence)) return;
+      var cop = (/\s(هو|هي|هما)\s/.exec(d.sentence) || [])[1] || null;
+      var others = defs.filter(function (o) {
+        if (o.term === d.term || o.term.split(/\s+/).length > 4) return false;
+        if (!cop) return true;
+        var c2 = (/\s(هو|هي|هما)\s/.exec(o.sentence) || [])[1] || null;
+        return c2 === cop;
+      });
+      if (!others.length) return;
+      var pickO = others[Math.floor(rnd() * others.length)];
+      var re = new RegExp("^\\s*" + esc(d.term));
+      if (!re.test(d.sentence)) return;
+      falses.push({
+        text: d.sentence.replace(re, pickO.term),
+        answer: false,
+        why: d.term,
+        fix: d.sentence
+      });
+    });
+
+    var out = [], skipped = [];
+    var used = ctx.used || {};
+    var tList = shuffle(truths, rnd), fList = shuffle(falses, rnd);
+    var want = ctx.count;
+    var i = 0;
+    // الجملة الواحدة متتكررش في الورقة: لا صح ولا خطأ ولا في قسم تاني
+    while (out.length < want && (tList.length || fList.length)) {
+      var useTrue = (i % 2 === 0 && tList.length) || !fList.length;
+      var it = useTrue ? tList.shift() : fList.shift();
+      i++;
+      var key = srcKey(it.fix || it.text);
+      if (used[key]) { skipped.push(it); continue; }
+      used[key] = 1;
+      out.push(it);
+    }
+    // لو الجمل خلصت، نرجع نستخدم اللي اتخطى (أحسن من ورقة ناقصة)
+    for (var k = 0; k < skipped.length && out.length < want; k++) {
+      var kk = srcKey(skipped[k].fix || skipped[k].text);
+      if (used[kk] === 2) continue;
+      used[kk] = 2;
+      out.push(skipped[k]);
+    }
+    return out;
+  }
+
+  /* --- أكمل الفراغ --- */
+  function pickBlank(sentence, terms) {
+    var s = String(sentence);
+    var low = s.toLowerCase();
+    var best = null;
+    terms.forEach(function (t) {
+      var term = t.term;
+      if (!term || term.length < 3) return;
+      var idx = low.indexOf(term.toLowerCase());
+      if (idx < 0) return;
+      if (idx === 0 && term.length < 5) return;
+      var occ = low.split(term.toLowerCase()).length - 1;
+      if (occ !== 1) return;
+      if (!best || term.length > best.term.length) best = { term: term, idx: idx };
+    });
+    if (!best) return null;
+    var real = s.substr(best.idx, best.term.length).replace(/^[\s،,.:؛?؟]+|[\s،,.:؛?؟]+$/g, "");
+    var blanked = s.slice(0, best.idx) + "______" + s.slice(best.idx + best.term.length);
+    return { text: blanked, answer: real };
+  }
+
+  /* يفضّل المصطلح نفسه اللي الجملة بتعرّفه، وبعده المصطلحات المتكررة. */
+  function blankTerm(sentence, term) {
+    var s = String(sentence);
+    if (!term || term.length < 4) return null;
+    var low = s.toLowerCase(), t = term.toLowerCase();
+    var idx = low.indexOf(t);
+    if (idx < 0) return null;
+    if (low.split(t).length - 1 !== 1) return null;
+    return {
+      text: s.slice(0, idx) + "______" + s.slice(idx + term.length),
+      answer: s.substr(idx, term.length).replace(/^[\s،,.:؛?؟]+|[\s،,.:؛?؟]+$/g, "")
+    };
+  }
+
+  function makeFill(ctx) {
+    var out = [], seenAns = {}, skipped = [];
+    var used = ctx.used || {};
+    var want = ctx.count;
+    // ١) جمل مش تعريفات الأول (نسيب جمل التعريف لأسئلة الاختيار)
+    var pool = ctx.sents.filter(function (x) { return usable(x.text); });
+    for (var i = 0; i < pool.length && out.length < want; i++) {
+      var s0 = pool[i].text;
+      var key0 = srcKey(s0);
+      if (used[key0]) continue;
+      var b0 = pickBlank(s0, ctx.terms);
+      if (!b0) continue;
+      if (seenAns[b0.answer.toLowerCase()]) { skipped.push({ s: s0, b: b0, key: key0 }); continue; }
+      used[key0] = 1; seenAns[b0.answer.toLowerCase()] = 1;
+      out.push(b0);
+    }
+    // ٢) جمل التعريف: الفراغ على المصطلح اللي بتعرّفه الجملة
+    ctx.defs.forEach(function (d) {
+      if (out.length >= want) return;
+      if (!usable(d.sentence)) return;
+      var b = blankTerm(d.sentence, d.term);
+      if (!b) return;
+      var key = srcKey(d.sentence);
+      if (used[key] || seenAns[b.answer.toLowerCase()]) { skipped.push({ s: d.sentence, b: b, key: key }); return; }
+      used[key] = 1; seenAns[b.answer.toLowerCase()] = 1;
+      out.push(b);
+    });
+    // لو الجمل خلصت، نرجع للجمل المتخطاة
+    for (var j = 0; j < skipped.length && out.length < want; j++) {
+      var it = skipped[j];
+      if (used[it.key] === 2 || seenAns[it.b.answer.toLowerCase()]) continue;
+      used[it.key] = 2; seenAns[it.b.answer.toLowerCase()] = 1;
+      out.push(it.b);
+    }
+    return out;
+  }
+
+  EG.gen = { rng: rng, shuffle: shuffle, makeTF: makeTF, makeFill: makeFill, pickBlank: pickBlank, usable: usable };
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* --- اختيار من متعدد --- */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+  var T = EG.text;
+
+  function isAr(s) { return T.isArabic(s); }
+  function srcKey(s) { return String(s).replace(/\s+/g, " ").trim().toLowerCase().slice(0, 70); }
+
+  function makeMCQ(ctx) {
+    var rnd = ctx.rnd;
+    var out = [];
+    var usedStem = {};
+    var usedAns = {};
+
+    // ١) تعريفات: السؤال عن التعريف الصحيح لمصطلح، والاختيارات تعريفات تانية من نفس المحاضرة
+    var defs = ctx.defs.filter(function (d) {
+      return d.def && d.def.length >= 15 && d.def.length <= 150 && isAr(d.def) === ctx.ar;
+    });
+    var used = ctx.used || {};
+    var skippedDefs = [];
+    var list = EG.gen.shuffle(defs, rnd);
+    for (var i = 0; i < list.length && out.length < ctx.count; i++) {
+      var d = list[i];
+      var others = defs.filter(function (o) { return o.term !== d.term && o.def !== d.def; });
+      if (others.length < 3) break;
+      if (used[srcKey(d.sentence)]) { skippedDefs.push(d); continue; }
+      var distract = EG.gen.shuffle(others, rnd).slice(0, 3).map(function (o) { return o.def; });
+      var opts = EG.gen.shuffle([d.def].concat(distract), rnd);
+      var stem = ctx.ar
+        ? "ما التعريف الصحيح لـ «" + d.term + "»؟"
+        : "Which is the correct definition of \"" + d.term + "\"?";
+      if (usedStem[stem]) continue;
+      usedStem[stem] = 1;
+      used[srcKey(d.sentence)] = 1;
+      out.push({ stem: stem, options: opts, answer: opts.indexOf(d.def), kind: "def" });
+    }
+    for (var q = 0; q < skippedDefs.length && out.length < ctx.count; q++) {
+      var dd = skippedDefs[q];
+      var oo = defs.filter(function (o) { return o.term !== dd.term && o.def !== dd.def; });
+      if (oo.length < 3) continue;
+      var dopts = EG.gen.shuffle(oo, rnd).slice(0, 3).map(function (o) { return o.def; });
+      var opts2 = EG.gen.shuffle([dd.def].concat(dopts), rnd);
+      var stem3 = ctx.ar ? "ما التعريف الصحيح لـ «" + dd.term + "»؟" : "Which is the correct definition of \"" + dd.term + "\"?";
+      if (usedStem[stem3]) continue;
+      usedStem[stem3] = 1;
+      out.push({ stem: stem3, options: opts2, answer: opts2.indexOf(dd.def), kind: "def" });
+    }
+
+    // ٢) لو التعريفات مش كفاية: أكمل الفراغ باختيارات (الكلمة الصح من المحاضرة + كلمات تانية منها)
+    var skippedBlank = [];
+    var pool = ctx.sents.filter(function (s) { return EG.gen.usable(s.text); });
+    var terms = ctx.terms.filter(function (t) { return t.term.length >= 4 && t.term.split(/\s+/).length <= 3; });
+    if (out.length < ctx.count) {
+      for (var j = 0; j < pool.length && out.length < ctx.count; j++) {
+        if (used[srcKey(pool[j].text)]) { skippedBlank.push(pool[j].text); continue; }
+        var b = EG.gen.pickBlank(pool[j].text, terms);
+        if (!b) continue;
+        var low = b.text.toLowerCase();
+        var distr = terms.filter(function (t) {
+          var k = t.term.toLowerCase();
+          return k !== b.answer.toLowerCase() && low.indexOf(k) < 0;
+        });
+        if (distr.length < 3) continue;
+        var picked = EG.gen.shuffle(distr, rnd).slice(0, 3).map(function (t) { return t.term; });
+        var all = EG.gen.shuffle([b.answer].concat(picked), rnd);
+        var stem2 = (ctx.ar ? "أي الكلمات التالية تكمل الفراغ؟ " : "Which word completes the sentence? ") + "«" + b.text + "»";
+        if (usedStem[stem2] || usedAns[b.answer.toLowerCase()]) continue;
+        usedAns[b.answer.toLowerCase()] = 1;
+        usedStem[stem2] = 1;
+        used[srcKey(pool[j].text)] = 1;
+        out.push({ stem: stem2, options: all, answer: all.indexOf(b.answer), kind: "blank" });
+      }
+    }
+    // آخر حل: نرجع لجمل استخدمت قبل كده لو لسه ناقص
+    for (var z = 0; z < skippedBlank.length && out.length < ctx.count; z++) {
+      var bt = EG.gen.pickBlank(skippedBlank[z], terms);
+      if (!bt) continue;
+      var low2 = bt.text.toLowerCase();
+      var dis2 = terms.filter(function (t) { return t.term.toLowerCase() !== bt.answer.toLowerCase() && low2.indexOf(t.term.toLowerCase()) < 0; });
+      if (dis2.length < 3) continue;
+      if (usedAns[bt.answer.toLowerCase()]) continue;
+      var pk2 = EG.gen.shuffle(dis2, rnd).slice(0, 3).map(function (t) { return t.term; });
+      var al2 = EG.gen.shuffle([bt.answer].concat(pk2), rnd);
+      var st2 = (ctx.ar ? "أي الكلمات التالية تكمل الفراغ؟ " : "Which word completes the sentence? ") + "«" + bt.text + "»";
+      usedAns[bt.answer.toLowerCase()] = 1;
+      out.push({ stem: st2, options: al2, answer: al2.indexOf(bt.answer), kind: "blank" });
+    }
+    return out;
+  }
+
+  EG.gen.makeMCQ = makeMCQ;
+
+  /* --- يبني الورقة كلها --- */
+  EG.gen.build = function (rawText, opts) {
+    opts = opts || {};
+    var counts = opts.counts || {};
+    var rnd = EG.gen.rng(opts.seed != null ? opts.seed : (Date.now() % 100000));
+    var text = T.normalize(rawText || "");
+    var ar = T.isArabic(text);
+    var sents = T.sentences(text);
+    var defs = T.definitions(text);
+    var nums = T.numberFacts(text);
+    var terms = T.keyTerms(text, 60);
+    var ctx = { rnd: rnd, sents: sents, defs: defs, nums: nums, terms: terms, ar: ar, count: 0, used: {} };
+    var sections = [];
+    var warnings = [];
+
+    function push(key, title, instr, items, marks) {
+      if (!items.length) return;
+      sections.push({ key: key, title: title, instr: instr, items: items, marks: marks || 1 });
+    }
+
+    if (counts.tf > 0) {
+      ctx.count = counts.tf;
+      var tf = EG.gen.makeTF(ctx);
+      if (tf.length < counts.tf) warnings.push("صح/خطأ: طلبت " + counts.tf + " وطلع " + tf.length);
+      push("tf", ar ? "صح / خطأ" : "True / False",
+        ar ? "اكتب «صح» أو «خطأ» أمام كل عبارة:" : "Write True or False:", tf);
+    }
+    if (counts.fill > 0) {
+      ctx.count = counts.fill;
+      var fl = EG.gen.makeFill(ctx);
+      if (fl.length < counts.fill) warnings.push("أكمل: طلبت " + counts.fill + " وطلع " + fl.length);
+      push("fill", ar ? "أكمل الفراغ" : "Fill in the blanks",
+        ar ? "اكتب الكلمة أو المصطلح الناقص:" : "Write the missing word:", fl);
+    }
+    if (counts.mcq > 0) {
+      ctx.count = counts.mcq;
+      var mc = EG.gen.makeMCQ(ctx);
+      if (mc.length < counts.mcq) warnings.push("اختيار من متعدد: طلبت " + counts.mcq + " وطلع " + mc.length);
+      push("mcq", ar ? "اختيار من متعدد" : "Multiple choice",
+        ar ? "اختر الإجابة الصحيحة:" : "Choose the correct answer:", mc);
+    }
+    if (counts.code > 0 && EG.code) {
+      var code = EG.code.make(opts.codeText || text, counts.code, rnd, !!opts.codeText, ar);
+      if (code.items.length < counts.code) warnings.push("تتبع كود: طلبت " + counts.code + " وطلع " + code.items.length);
+      if (code.items.length) push("code", ar ? "تتبع الكود" : "Code tracing",
+        ar ? "اكتب ناتج تنفيذ الكود:" : "Write the output of the code:", code.items);
+      if (code.note) warnings.push(code.note);
+    }
+    return {
+      ar: ar, sections: sections, warnings: warnings,
+      stats: { sentences: sents.length, defs: defs.length, numbers: nums.length, terms: terms.length }
+    };
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* code.js — أسئلة تتبع كود C++ بسيط. مفيش تخمين: البرنامج بينفّذ الكود بنفسه ويطلع الناتج. */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+
+  function tokenize(src) {
+    var t = [], i = 0;
+    while (i < src.length) {
+      var c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === '"') {                       // نص
+        var j = i + 1, s = "";
+        while (j < src.length && src[j] !== '"') { s += src[j]; j++; }
+        t.push({ t: "str", v: s }); i = j + 1; continue;
+      }
+      if (/[0-9]/.test(c)) {
+        var m = /^[0-9]+(\.[0-9]+)?/.exec(src.slice(i));
+        t.push({ t: "num", v: parseFloat(m[0]) }); i += m[0].length; continue;
+      }
+      if (/[A-Za-z_]/.test(c)) {
+        var m2 = /^[A-Za-z_][A-Za-z_0-9]*/.exec(src.slice(i));
+        t.push({ t: "id", v: m2[0] }); i += m2[0].length; continue;
+      }
+      var two = src.slice(i, i + 2);
+      if (["<=", ">=", "==", "!=", "++", "--", "+=", "-=", "*=", "/="].indexOf(two) >= 0) {
+        t.push({ t: "op", v: two }); i += 2; continue;
+      }
+      t.push({ t: "op", v: c }); i++;
+    }
+    return t;
+  }
+
+  function Evaluator(tokens) {
+    this.tk = tokens; this.p = 0;
+  }
+  Evaluator.prototype.peek = function () { return this.tk[this.p]; };
+  Evaluator.prototype.next = function () { return this.tk[this.p++]; };
+
+  Evaluator.prototype.parseExpr = function (state) { return this.parseCompare(state); };
+
+  Evaluator.prototype.parseCompare = function (state) {
+    var left = this.parseAdd(state);
+    var op = this.peek();
+    if (op && op.t === "op" && ["<", ">", "<=", ">=", "==", "!="].indexOf(op.v) >= 0) {
+      this.next();
+      var right = this.parseAdd(state);
+      var a = left, b = right;
+      var res = false;
+      switch (op.v) {
+        case "<": res = a < b; break;
+        case ">": res = a > b; break;
+        case "<=": res = a <= b; break;
+        case ">=": res = a >= b; break;
+        case "==": res = a === b; break;
+        case "!=": res = a !== b; break;
+      }
+      return res ? 1 : 0;
+    }
+    return left;
+  };
+
+  Evaluator.prototype.parseAdd = function (state) {
+    var left = this.parseMul(state);
+    while (this.peek() && this.peek().t === "op" && (this.peek().v === "+" || this.peek().v === "-")) {
+      var op = this.next().v;
+      var right = this.parseMul(state);
+      if (op === "+") {
+        if (typeof left === "string" || typeof right === "string") left = String(left) + String(right);
+        else left = left + right;
+      } else {
+        left = left - right;
+      }
+    }
+    return left;
+  };
+
+  Evaluator.prototype.parseMul = function (state) {
+    var left = this.parseUnary(state);
+    while (this.peek() && this.peek().t === "op" && ["*", "/", "%"].indexOf(this.peek().v) >= 0) {
+      var op = this.next().v;
+      var right = this.parseUnary(state);
+      if (op === "*") left = left * right;
+      else if (op === "/") left = right === 0 ? 0 : Math.trunc(left / right);
+      else left = right === 0 ? 0 : left % right;
+    }
+    return left;
+  };
+
+  Evaluator.prototype.parseUnary = function (state) {
+    var tok = this.peek();
+    if (tok && tok.t === "op" && tok.v === "-") { this.next(); return -this.parseUnary(state); }
+    if (tok && tok.t === "op" && tok.v === "+") { this.next(); return this.parseUnary(state); }
+    if (tok && tok.t === "op" && tok.v === "(") {
+      this.next();
+      var v = this.parseExpr(state);
+      if (this.peek() && this.peek().v === ")") this.next();
+      return v;
+    }
+    if (tok && tok.t === "num") { this.next(); return tok.v; }
+    if (tok && tok.t === "str") { this.next(); return tok.v; }
+    if (tok && tok.t === "id") {
+      this.next();
+      if (tok.v === "endl") return "\n";
+      if (!(tok.v in state.vars)) throw new Error("متغير غير معروف: " + tok.v);
+      return state.vars[tok.v].value;
+    }
+    throw new Error("تعبير غير مدعوم");
+  };
+
+  function evalStr(src, state) {
+    var ev = new Evaluator(tokenize(src));
+    var v = ev.parseExpr(state);
+    if (ev.peek()) throw new Error("جزء غير مفهوم: " + ev.peek().v);
+    return v;
+  }
+
+  EG.code = { tokenize: tokenize, Evaluator: Evaluator, evalStr: evalStr };
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ---- مفسّر صغير لـ C++: تنفيذ الكود للتأكد من الإجابة ---- */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+  var E = EG.code;
+
+  function pre(lines) {
+    return lines.map(function (l) { return l.trim(); }).filter(function (l) { return l.length; });
+  }
+
+  function parseSimple(L) {
+    var s = L.replace(/;\s*$/, "").trim();
+    var m;
+    if (/^(int|float|double|char|bool|string)\s+main\s*\(/.test(s)) return null;
+    if ((m = /^cout\s*<<\s*(.+)$/.exec(s))) {
+      return { k: "cout", parts: m[1].split("<<").map(function (p) { return p.trim(); }) };
+    }
+    if ((m = /^(int|float|double|char|bool|string)\s+([A-Za-z_]\w*)\s*(?:=\s*(.+))?$/.exec(s))) {
+      return { k: "decl", type: m[1], name: m[2], expr: m[3] || null };
+    }
+    if ((m = /^([A-Za-z_]\w*)\s*(\+=|-=|\*=|\/=|=)\s*(.+)$/.exec(s))) {
+      return { k: "assign", name: m[1], op: m[2], expr: m[3] };
+    }
+    if ((m = /^([A-Za-z_]\w*)(\+\+|--)$/.exec(s))) return { k: "inc", name: m[1], d: m[2] === "++" ? 1 : -1 };
+    if ((m = /^(\+\+|--)([A-Za-z_]\w*)$/.exec(s))) return { k: "inc", name: m[2], d: m[1] === "++" ? 1 : -1 };
+    throw new Error("سطر غير مدعوم: " + s);
+  }
+
+  function splitStatements(src) {
+    var out = "", depth = 0;
+    for (var i = 0; i < src.length; i++) {
+      var c = src[i];
+      if (c === "(") depth++;
+      else if (c === ")") depth = Math.max(0, depth - 1);
+      if (c === ";" && depth === 0) { out += ";\n"; continue; }
+      out += c;
+    }
+    return out;
+  }
+
+  function parse(code) {
+    var raw = String(code).replace(/\/\/[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    raw = splitStatements(raw);
+    var lines = raw.replace(/\{/g, "\n{\n").replace(/\}/g, "\n}\n").split("\n");
+    lines = pre(lines);
+    var i = 0;
+    function block(stop) {
+      var out = [];
+      while (i < lines.length) {
+        var L = lines[i];
+        if (L === "}") { i++; if (stop) return out; continue; }
+        if (L === "{") { i++; continue; }
+        if (/^#include/.test(L) || /^using\s+namespace/.test(L)) { i++; continue; }
+        var m;
+        if ((m = /^for\s*\((.*)\)$/.exec(L))) {
+          i++;
+          var body = [];
+          if (lines[i] === "{") { i++; body = block(true); }
+          else if (i < lines.length) { var one = parseSimple(lines[i]); if (one) body = [one]; i++; }
+          out.push({ k: "for", header: m[1], body: body });
+          continue;
+        }
+        if (/^return\b/.test(L)) { i++; continue; }
+        if (/^(if|while|switch|cin|do)\b/.test(L) || /\bcin\b/.test(L)) throw new Error("تركيب مش مدعوم: " + L);
+        var st = parseSimple(L);
+        i++;
+        if (st) out.push(st);
+      }
+      if (stop) throw new Error("قوس مش مقفول");
+      return out;
+    }
+    return block(false);
+  }
+
+  function run(code) {
+    var prog = parse(code);
+    var state = { vars: {}, out: "", loops: [], changed: {} };
+    function exec(list) {
+      for (var idx = 0; idx < list.length; idx++) {
+        var st = list[idx], v;
+        if (st.k === "decl") {
+          v = st.expr ? E.evalStr(st.expr, state) : (st.type === "string" ? "" : 0);
+          state.vars[st.name] = { value: v, type: st.type };
+        } else if (st.k === "assign") {
+          if (!(st.name in state.vars)) throw new Error("متغير غير معروف: " + st.name);
+          var r = E.evalStr(st.expr, state);
+          var cur = state.vars[st.name].value;
+          var nv = st.op === "=" ? r : st.op === "+=" ? cur + r : st.op === "-=" ? cur - r
+            : st.op === "*=" ? cur * r : (r === 0 ? 0 : Math.trunc(cur / r));
+          state.vars[st.name].value = nv;
+          state.changed[st.name] = 1;
+        } else if (st.k === "inc") {
+          if (!(st.name in state.vars)) throw new Error("متغير غير معروف: " + st.name);
+          state.vars[st.name].value += st.d;
+          state.changed[st.name] = 1;
+        } else if (st.k === "cout") {
+          var line = "";
+          st.parts.forEach(function (p) { line += String(E.evalStr(p, state)); });
+          state.out += line;
+        } else if (st.k === "for") {
+          var hp = st.header.split(";");
+          if (hp.length !== 3) throw new Error("for غير مدعوم");
+          var init = parseSimple(hp[0].trim());
+          if (init) exec([init]);
+          var n = 0;
+          while (true) {
+            if (!E.evalStr(hp[1].trim(), state)) break;
+            exec(st.body);
+            var step = parseSimple(hp[2].trim());
+            if (step) exec([step]);
+            n++;
+            if (n > 5000) throw new Error("حلقة طويلة");
+          }
+          state.loops.push(n);
+        }
+      }
+    }
+    exec(prog);
+    return state;
+  }
+
+  E.parse = parse;
+  E.run = run;
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* ---- استخراج الكود من نص المحاضرة وتوليد الأسئلة ---- */
+(function (root) {
+  var EG = root.EG || (root.EG = {});
+  var E = EG.code;
+
+  function isCodeLine(l) {
+    var s = l.trim();
+    if (!s) return false;
+    return /;\s*$/.test(s) || /^#include/.test(s) || /^(for|while|if)\s*\(/.test(s) ||
+      /^[{}]$/.test(s) || /\bcout\b/.test(s) || /\bcin\b/.test(s) ||
+      /^(int|float|double|char|string|bool)\s+[A-Za-z_]/.test(s) || /^return\b/.test(s);
+  }
+
+  function findBlocks(text) {
+    var lines = String(text || "").replace(/```[a-zA-Z]*/g, "\n").split("\n");
+    var blocks = [], cur = [];
+    lines.forEach(function (l) {
+      if (isCodeLine(l)) cur.push(l.replace(/\s+$/, ""));
+      else { if (cur.length) { blocks.push(cur); cur = []; } }
+    });
+    if (cur.length) blocks.push(cur);
+    return blocks.filter(function (b) {
+      var joined = b.join("\n");
+      return b.length >= 3 && /cout|printf/.test(joined);
+    }).map(function (b) { return b.join("\n").trim(); });
+  }
+
+  function dedent(code) {
+    var lines = code.split("\n");
+    var min = Infinity;
+    lines.forEach(function (l) {
+      if (!l.trim()) return;
+      var m = /^\s*/.exec(l)[0].length;
+      if (m < min) min = m;
+    });
+    if (!isFinite(min) || min === 0) return lines.map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim();
+    return lines.map(function (l) { return l.slice(min).replace(/\s+$/, ""); }).join("\n").trim();
+  }
+
+  function questionsForBlock(code, ar) {
+    var out = [];
+    var st;
+    try { st = E.run(code); } catch (e) { return { items: [], error: e.message }; }
+    var txt = dedent(code);
+    var printed = st.out.replace(/\s+$/, "");
+    if (printed.length) {
+      out.push({
+        code: txt,
+        ask: ar ? "اكتب ناتج تنفيذ الكود ده بالظبط:" : "Write the exact output of this code:",
+        answer: printed,
+        type: "output"
+      });
+    }
+    if (st.loops.length) {
+      out.push({
+        code: txt,
+        ask: ar ? "كم مرة هيتنفذ جسم حلقة for في الكود ده؟" : "How many times does the for-loop body run?",
+        answer: String(st.loops[0]),
+        type: "loops"
+      });
+    }
+    var changed = Object.keys(st.changed).filter(function (k) { return k in st.vars; });
+    if (changed.length) {
+      var name = changed[0];
+      out.push({
+        code: txt,
+        ask: (ar ? "إيه القيمة النهائية للمتغير " : "What is the final value of variable ") + name + (ar ? " بعد تنفيذ الكود؟" : "?"),
+        answer: String(st.vars[name].value),
+        type: "final"
+      });
+    }
+    return { items: out };
+  }
+
+  EG.code.findBlocks = findBlocks;
+  EG.code.dedent = dedent;
+  EG.code.questionsForBlock = questionsForBlock;
+
+  /* make: لو المستخدم كتب كود، نستخدمه. لو لأ، ندوّر في نص المحاضرة. */
+  EG.code.make = function (source, count, rnd, explicit, ar) {
+    if (ar === undefined) ar = true;
+    var blocks = explicit ? [String(source).trim()] : EG.code.findBlocks(source);
+    var notes = [];
+    if (!blocks.length) {
+      return { items: [], note: "مفيش كود C++ في المحاضرة، ومحدش كتب كود في خانة التتبع." };
+    }
+    var pool = [];
+    blocks.forEach(function (b) {
+      var r = EG.code.questionsForBlock(b, ar);
+      if (r.error) { notes.push("كود مش مدعوم: " + r.error); return; }
+      pool.push(r.items);
+    });
+    // الأول: سؤال واحد من كل كود، وبعدين الباقي
+    var picked = [], idx = 0, guard = 0;
+    while (picked.length < count && guard < 50) {
+      var added = false;
+      for (var i = 0; i < pool.length && picked.length < count; i++) {
+        if (pool[i][idx]) { picked.push(pool[i][idx]); added = true; }
+      }
+      idx++; guard++;
+      if (!added) break;
+    }
+    return { items: picked, note: picked.length ? notes.join(" · ") : (notes.join(" · ") || null) };
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = EG;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* ui.js — ربط الصفحة بالمولّد: قراءة الملف، عرض الورقة، الطباعة، نموذج الإجابة. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { paper: null, showKey: false, style: null };
+
+  function setStatus(msg, isErr) {
+    var s = $("status");
+    s.textContent = msg || "";
+    s.className = "status" + (isErr ? " err" : "");
+  }
+
+  function readTextFile(file) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result || "")); };
+      r.onerror = function () { rej(new Error("مش قادر أقرأ الملف")); };
+      r.readAsText(file, "utf-8");
+    });
+  }
+
+  function loadPdfLib() {
+    return new Promise(function (res, rej) {
+      if (window.pdfjsLib) return res(window.pdfjsLib);
+      var base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+      var s = document.createElement("script");
+      s.src = base + "pdf.min.js";
+      s.onload = function () {
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
+          res(window.pdfjsLib);
+        } catch (e) { rej(e); }
+      };
+      s.onerror = function () { rej(new Error("مش قادر أحمّل قارئ الـPDF")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function readPdf(file) {
+    return loadPdfLib().then(function (lib) {
+      return file.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf }).promise; });
+    }).then(function (doc) {
+      var pages = [];
+      for (var i = 1; i <= doc.numPages; i++) pages.push(i);
+      return pages.reduce(function (chain, n) {
+        return chain.then(function (acc) {
+          return doc.getPage(n).then(function (page) { return page.getTextContent(); }).then(function (tc) {
+            var line = "", out = [];
+            tc.items.forEach(function (it) {
+              line += it.str;
+              if (it.hasEOL) { out.push(line.trim()); line = ""; }
+            });
+            if (line.trim()) out.push(line.trim());
+            return acc.concat(out);
+          });
+        });
+      }, Promise.resolve([]));
+    }).then(function (lines) {
+      return lines.join("\n").replace(/\n{3,}/g, "\n\n");
+    });
+  }
+
+  function reportStyle() {
+    var sample = $("styleSample").value;
+    var box = $("style-report");
+    var p = EG.text.styleProfile(sample);
+    state.style = p;
+    if (!p) { box.innerHTML = ""; return; }
+    var names = { tf: "صح/خطأ", fill: "أكمل الفراغ", mcq: "اختيار من متعدد", code: "تتبع كود" };
+    var parts = [];
+    Object.keys(p.counts).forEach(function (k) {
+      if (p.counts[k] > 0) parts.push(names[k] + " ≈ " + p.counts[k]);
+    });
+    var verbs = p.verbs.map(function (v) { return v.verb; }).join(" · ");
+    box.innerHTML =
+      '<div>النمط اللي اتقرأ: <b>' + (parts.length ? parts.join(" — ") : "مفيش أسئلة واضحة") + "</b></div>" +
+      (verbs ? '<div>صيغة الأسئلة: <b>' + verbs + "</b></div>" : "") +
+      '<div><button type="button" class="ghost" id="apply-style">استخدم الأعداد دي</button></div>';
+    var btn = $("apply-style");
+    if (btn) btn.addEventListener("click", function () {
+      Object.keys(p.counts).forEach(function (k) {
+        var box2 = $("sec-" + k), num = $("n-" + k);
+        if (!box2 || !num) return;
+        if (p.counts[k] > 0) { box2.checked = true; num.value = p.counts[k]; }
+      });
+      setStatus("اتظبطت أعداد الأسئلة على نمط الشيت.");
+    });
+  }
+
+  EG.ui = { $: $, state: state, setStatus: setStatus, readTextFile: readTextFile, readPdf: readPdf, reportStyle: reportStyle };
+})();
+
+/* ---- عرض الورقة ---- */
+(function () {
+  var EG = window.EG, U = EG.ui, $ = U.$;
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  var AR_LABELS = ["أ", "ب", "ج", "د", "هـ"];
+
+  function todayStr(ar) {
+    try {
+      return new Date().toLocaleDateString(ar ? "ar-EG" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+
+  function metaBlock(meta, ar, total) {
+    var rows = [];
+    if (meta.doctor) rows.push((ar ? "الدكتور: " : "Instructor: ") + esc(meta.doctor));
+    if (meta.time) rows.push((ar ? "الزمن: " : "Time: ") + esc(meta.time));
+    rows.push((ar ? "الدرجة: " : "Total marks: ") + esc(meta.total || total));
+    rows.push((ar ? "التاريخ: " : "Date: ") + todayStr(ar));
+    return '<div class="p-meta">' + rows.map(function (r) { return "<span>" + r + "</span>"; }).join("") + "</div>";
+  }
+
+  function itemHTML(sec, it, n, ar) {
+    if (sec.key === "tf") {
+      return '<li><div class="tf-line"><span class="q">' + esc(it.text) + '</span>' +
+        '<span class="tf-boxes">( &nbsp; &nbsp; )</span></div></li>';
+    }
+    if (sec.key === "fill") {
+      var txt = esc(it.text).replace(/______/g, '<span class="blank"></span>');
+      return '<li><span class="q">' + txt + "</span></li>";
+    }
+    if (sec.key === "mcq") {
+      var opts = it.options.map(function (o, i) {
+        return '<li><span class="k">' + AR_LABELS[i] + ")</span><span>" + esc(o) + "</span></li>";
+      }).join("");
+      return '<li><span class="q">' + esc(it.stem) + '</span><ul class="opts">' + opts + "</ul></li>";
+    }
+    return '<li><span class="q ask">' + esc(it.ask) + '</span><pre dir="ltr">' + esc(it.code) + "</pre></li>";
+  }
+
+  function keyHTML(paper, ar) {
+    var h = '<div class="key"><h3>' + (ar ? "نموذج الإجابة" : "Answer key") + "</h3>";
+    paper.sections.forEach(function (sec) {
+      h += '<div class="krow"><b>' + esc(sec.title) + "</b></div>";
+      sec.items.forEach(function (it, i) {
+        var ans;
+        if (sec.key === "tf") ans = it.answer ? (ar ? "صح" : "True") : (ar ? "خطأ" : "False");
+        else if (sec.key === "mcq") ans = AR_LABELS[it.answer] + ") " + it.options[it.answer];
+        else if (sec.key === "code") ans = '<pre dir="ltr">' + esc(it.answer) + "</pre>";
+        else ans = it.answer;
+        h += '<div class="krow"><b>' + (i + 1) + ".</b> " + (sec.key === "code" ? "" : esc(ans)) +
+          (sec.key === "code" ? ans : "") + "</div>";
+      });
+    });
+    return h + "</div>";
+  }
+
+  EG.ui.renderPaper = function (paper, meta) {
+    var ar = paper.ar;
+    var wrap = $("paper");
+    wrap.setAttribute("dir", ar ? "rtl" : "ltr");
+    var total = paper.sections.reduce(function (a, s) { return a + s.items.length; }, 0);
+    var h = '<div class="p-head">' +
+      '<div class="p-school">' + (ar ? "ورقة امتحان — مولّدة من نص المحاضرة" : "Exam paper — generated from lecture text") + "</div>" +
+      '<div class="p-course">' + esc(meta.course || (ar ? "امتحان" : "Exam")) + "</div>" +
+      metaBlock(meta, ar, total) + "</div>";
+    paper.sections.forEach(function (sec, si) {
+      h += '<div class="sec"><div class="sec-h"><span class="sec-t">' +
+        (ar ? "السؤال " + (si + 1) + ": " : "Q" + (si + 1) + ": ") + esc(sec.title) + "</span>" +
+        '<span class="sec-m">' + sec.items.length + (ar ? " درجة" : " marks") + "</span></div>" +
+        '<div class="sec-instr">' + esc(sec.instr) + "</div><ol>";
+      sec.items.forEach(function (it, i) { h += itemHTML(sec, it, i + 1, ar); });
+      h += "</ol></div>";
+    });
+    h += keyHTML(paper, ar);
+    wrap.innerHTML = h;
+    wrap.classList.toggle("hide-key", !U.state.showKey);
+    $("paper-wrap").hidden = false;
+  };
+  EG.ui.esc = esc;
+})();
+
+/* ---- الأحداث ---- */
+(function () {
+  var EG = window.EG, U = EG.ui, $ = U.$;
+  var cssCache = "";
+
+  function counts() {
+    var out = {};
+    ["tf", "fill", "mcq", "code"].forEach(function (k) {
+      var on = $("sec-" + k).checked;
+      var n = parseInt($("n-" + k).value, 10);
+      out[k] = on && !isNaN(n) && n > 0 ? Math.min(n, 30) : 0;
+    });
+    return out;
+  }
+
+  function meta() {
+    return {
+      course: $("meta-course").value.trim(),
+      doctor: $("meta-doctor").value.trim(),
+      time: $("meta-time").value.trim(),
+      total: $("meta-total").value.trim()
+    };
+  }
+
+  $("generate").addEventListener("click", function () {
+    var text = $("lecture").value.trim();
+    if (text.length < 120) {
+      U.setStatus("نص المحاضرة قصير. الصق ١٢٠ حرف على الأقل.", true);
+      return;
+    }
+    var c = counts();
+    var total = c.tf + c.fill + c.mcq + c.code;
+    if (!total) { U.setStatus("اختار نوع سؤال واحد على الأقل.", true); return; }
+    U.setStatus("بيولّد...");
+    try {
+      var codeBox = $("codeBox").value.trim();
+      var paper = EG.gen.build(text, {
+        counts: c,
+        codeText: codeBox,
+        seed: Math.floor(Math.random() * 100000)
+      });
+      if (!paper.sections.length) {
+        U.setStatus("مفيش أسئلة اتولدت من النص ده. جرّب نص فيه جمل كاملة وتعريفات.", true);
+        return;
+      }
+      var got = paper.sections.reduce(function (a, s) { return a + s.items.length; }, 0);
+      U.state.paper = paper;
+      EG.ui.renderPaper(paper, meta());
+      var msg = "الورقة جاهزة: " + got + " سؤال في " + paper.sections.length + " أقسام.";
+      if (paper.warnings.length) msg += " ملاحظات: " + paper.warnings.join(" · ");
+      U.setStatus(msg, false);
+      $("paper-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      U.setStatus("حصل خطأ: " + e.message, true);
+    }
+  });
+
+  $("file").addEventListener("change", function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var isPdf = /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+    U.setStatus("بيقرأ " + f.name + "...");
+    var job = isPdf ? U.readPdf(f) : U.readTextFile(f);
+    job.then(function (txt) {
+      if (!txt || txt.trim().length < 40) {
+        U.setStatus("الملف فاضي أو الصور اللي جواه مش قابلة للقراءة.", true);
+        return;
+      }
+      $("lecture").value = txt.trim();
+      U.setStatus("اتقرأ " + f.name + ": " + txt.trim().length + " حرف.");
+    }).catch(function (e) {
+      U.setStatus("مش قادر أقرأ الملف: " + e.message, true);
+    });
+  });
+
+  var t = null;
+  $("styleSample").addEventListener("input", function () {
+    clearTimeout(t);
+    t = setTimeout(U.reportStyle, 500);
+  });
+
+  $("print").addEventListener("click", function () { window.print(); });
+
+  $("toggle-key").addEventListener("click", function () {
+    U.state.showKey = !U.state.showKey;
+    var p = $("paper");
+    p.classList.toggle("hide-key", !U.state.showKey);
+    this.textContent = U.state.showKey ? "إخفاء نموذج الإجابة" : "إظهار نموذج الإجابة";
+  });
+
+  $("download").addEventListener("click", function () {
+    var paper = U.state.paper;
+    if (!paper) return;
+    var go = function (css) {
+      var body = $("paper").innerHTML;
+      var doc = "<!doctype html><html lang=\"ar\" dir=\"" + (paper.ar ? "rtl" : "ltr") + "\"><head><meta charset=\"utf-8\">" +
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>ورقة امتحان</title>" +
+        "<style>" + css + "\n.paper{max-width:820px;margin:0 auto}.hide-key .key{display:none}</style></head>" +
+        "<body><article class=\"paper\">" + body + "</article></body></html>";
+      var blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "exam-paper.html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    };
+    if (cssCache) return go(cssCache);
+    fetch("styles.css").then(function (r) { return r.text(); }).then(function (c) {
+      cssCache = c; go(c);
+    }).catch(function () { go(""); });
+  });
+})();
+
+</script>
+</body>
+</html>
