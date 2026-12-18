@@ -180,6 +180,7 @@ button.ghost:hover{border-color:var(--brand);color:var(--brand)}
   <details class="style-box">
     <summary>كود C++ للتتبع (اختياري)</summary>
     <p class="hint">لو سبت المكان فاضي، البرنامج بيدوّر على كود جوه نص المحاضرة ويستخدمه.</p>
+    <p class="hint">المفسّر بيفهم مجموعة محددة من C++: المتغيرات، الحساب، حلقات for، و cout. أي كود فيه حاجة تانية (مصفوفات، دوال، cin، if) بيتخطى ومش بيتخمن.</p>
     <textarea id="codeBox" rows="5" dir="ltr" placeholder="int main() {&#10;  int a = 3;&#10;  cout << a * 2;&#10;}"></textarea>
   </details>
 
@@ -1174,26 +1175,32 @@ button.ghost:hover{border-color:var(--brand);color:var(--brand)}
     });
   }
 
+  var PDFJS_BASE = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+
+  /* pdf.js 4.x بيتبعت كـ ES module، فبنستورده ديناميكيًا وبنظبط الـ worker
+     على نفس النسخة بالظبط (النسخة القديمة 3.x كانت فيها ثغرة CVE-2024-4367). */
   function loadPdfLib() {
     return new Promise(function (res, rej) {
-      if (window.pdfjsLib) return res(window.pdfjsLib);
-      var base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
-      var s = document.createElement("script");
-      s.src = base + "pdf.min.js";
-      s.onload = function () {
-        try {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
-          res(window.pdfjsLib);
-        } catch (e) { rej(e); }
-      };
-      s.onerror = function () { rej(new Error("مش قادر أحمّل قارئ الـPDF")); };
-      document.head.appendChild(s);
+      if (window.__pdfjs) return res(window.__pdfjs);
+      if (!window.__pdfjsLoading) {
+        window.__pdfjsLoading = import(PDFJS_BASE + "pdf.min.mjs").then(function (lib) {
+          lib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.mjs";
+          window.__pdfjs = lib;
+          return lib;
+        });
+      }
+      window.__pdfjsLoading.then(res, function () {
+        window.__pdfjsLoading = null;
+        rej(new Error("مش قادر أحمّل قارئ الـPDF"));
+      });
     });
   }
 
   function readPdf(file) {
     return loadPdfLib().then(function (lib) {
-      return file.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf }).promise; });
+      return file.arrayBuffer().then(function (buf) {
+        return lib.getDocument({ data: buf, isEvalSupported: false }).promise;
+      });
     }).then(function (doc) {
       var pages = [];
       for (var i = 1; i <= doc.numPages; i++) pages.push(i);
